@@ -1,4 +1,4 @@
-﻿const tripManagement = () => import('./views/trip-management.vue');
+const tripManagement = () => import('./views/trip-management.vue');
 
 const tripsRoutes = [
     {

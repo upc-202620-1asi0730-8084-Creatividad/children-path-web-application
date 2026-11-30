@@ -31,8 +31,8 @@ const useDashboardStore = defineStore('dashboard', () => {
         loading.value = true;
         try {
             const response = await dashboardApi.getOverview(role);
-            const views = response.data;
-            overview.value = views?.[0] ?? getFallbackOverview(role);
+            // El backend devuelve un objeto único, no un array
+            overview.value = response.data ?? getFallbackOverview(role);
             errors.value = [];
         } catch (error) {
             overview.value = getFallbackOverview(role);
