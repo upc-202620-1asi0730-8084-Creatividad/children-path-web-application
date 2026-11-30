@@ -31,7 +31,9 @@
     "notifications": "Notifications",
     "incidents": "Incidents",
     "analytics": "Analytics",
-    "companies": "Companies"
+    "companies": "Companies",
+    "subscriptions": "Subscriptions",
+    "profile": "Profile"
   },
   "home": {
     "eyebrow": "Children Path",

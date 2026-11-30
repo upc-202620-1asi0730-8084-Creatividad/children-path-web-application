@@ -3,18 +3,23 @@ import { ref } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { useI18n } from "vue-i18n";
 import LanguageSwitcher from '@/shared/presentation/components/language-switcher.vue';
+import useIamStore from '@/iam/application/iam.store.js'; // <-- Importamos
 
 const { t } = useI18n();
 const router = useRouter();
 const route = useRoute();
+const iamStore = useIamStore();
 
 const username = ref('');
 const password = ref('');
 const role = route.query.role || 'parent';
 
-function handleSignUp() {
-  // TODO: backend
-  router.push({ name: 'iam-sign-in', query: { role } });
+async function handleSignUp() {
+  const success = await iamStore.signUp(username.value, password.value);
+
+  if (success) {
+    router.push({ name: 'iam-sign-in', query: { role } });
+  }
 }
 </script>
 

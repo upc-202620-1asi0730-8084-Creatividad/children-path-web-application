@@ -30,7 +30,9 @@ const navigationItems = [
     {labelKey: 'nav.notifications', route: '/app/notifications', icon: 'campaign',       featureKey: 'notifications', roles: ['Parent / Guardian', 'Company Driver', 'Independent Operator', 'Company Admin', 'Children Path Administrator']},
     {labelKey: 'nav.incidents',     route: '/app/incidents',     icon: 'report_problem', featureKey: 'incidents',     roles: ['Independent Operator', 'Company Admin', 'Children Path Administrator']},
     {labelKey: 'nav.analytics',     route: '/app/analytics',     icon: 'bar_chart',      featureKey: 'analytics',     roles: ['Company Admin', 'Children Path Administrator']},
-    {labelKey: 'nav.companies',     route: '/app/companies',     icon: 'business',       featureKey: 'companies',     roles: ['Company Admin', 'Children Path Administrator']}
+    {labelKey: 'nav.companies',     route: '/app/companies',     icon: 'business',       featureKey: 'companies',     roles: ['Company Admin', 'Children Path Administrator']},
+    {labelKey: 'nav.subscriptions', route: '/app/subscriptions', icon: 'subscriptions',  featureKey: 'subscriptions', roles: ['Parent / Guardian', 'Company Driver', 'Independent Operator', 'Company Admin', 'Children Path Administrator']},
+    {labelKey: 'nav.profile',       route: '/app/profile',       icon: 'person',         featureKey: 'profile',       roles: ['Parent / Guardian', 'Company Driver', 'Independent Operator', 'Company Admin', 'Children Path Administrator']}
 ];
 
 /**
