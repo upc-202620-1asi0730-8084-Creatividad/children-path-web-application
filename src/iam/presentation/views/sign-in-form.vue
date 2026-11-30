@@ -3,22 +3,25 @@ import { ref } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { useI18n } from "vue-i18n";
 import LanguageSwitcher from '@/shared/presentation/components/language-switcher.vue';
+import useIamStore from '@/iam/application/iam.store.js'; // <-- Importamos el store
 
 const { t } = useI18n();
 const router = useRouter();
 const route = useRoute();
+const iamStore = useIamStore();
 
 const username = ref('');
 const password = ref('');
 const role = route.query.role || 'parent';
 
-function handleSignIn() {
-  // TODO: reemplazar con auth real cuando exista backend
-  sessionStorage.setItem('fake-auth', 'true');
-  router.push({ name: 'dashboard' }); // verifica el name real en dashboard-routes.js
+async function handleSignIn() {
+  const success = await iamStore.signIn(username.value, password.value, role);
+
+  if (success) {
+    router.push({ name: 'dashboard' });
+  }
 }
 </script>
-
 <template>
   <div class="auth-page">
     <div class="lang-corner">
