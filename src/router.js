@@ -15,6 +15,8 @@ import subscriptionsRoutes from "./subscriptions/presentation/subscriptions-rout
 import trackingRoutes from "./tracking/presentation/tracking-routes.js";
 import tripsRoutes from "./trips/presentation/trips-routes.js";
 import routesRoutes from "./routes/presentation/routes-routes.js";
+import profilesRoutes from "./profiles/presentation/profiles-routes.js";
+
 
 // Lazy-loaded
 const about = () => import('./shared/presentation/views/about.vue');
@@ -51,6 +53,7 @@ const routes = [
             ...trackingRoutes,
             ...tripsRoutes,
             ...routesRoutes,
+            ...profilesRoutes,
         ]
     },
 
